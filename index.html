@@ -1,0 +1,1343 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>L'Éclat Beauté — Mỹ Phẩm Chính Hãng Cao Cấp</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: { 50: '#FAF7F2', 100: '#F4EFE6', 200: '#E8DFD1', 300: '#D8C9B4' },
+            gold: { 100: '#F7EEDB', 300: '#DFC385', 400: '#D2AE67', 500: '#C59B49', 600: '#A87E32', 700: '#8C6520' },
+            espresso: { 900: '#2C1E16', 800: '#3B281E', 700: '#4A3728', 600: '#5C4637', 500: '#6E5849', 400: '#8C7768' }
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Playfair Display', 'Georgia', 'serif']
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="min-h-screen flex flex-col pt-14 sm:pt-16 antialiased selection:bg-gold-100 selection:text-espresso-900">
+
+  <!-- Top Announcement Bar -->
+  <div class="bg-espresso-900 text-cream-50 text-[11px] sm:text-xs py-1.5 sm:py-2 px-3 sm:px-4 text-center leading-snug tracking-wide">
+    <span>100% Mỹ phẩm chính hãng · Tích điểm nâng hạng VIP · Nhập <strong class="text-gold-300">BEAUTY15</strong> giảm 15% (từ 500k) · <strong class="text-gold-300">LUXURY200</strong> giảm 200k Cao cấp (từ 2tr)</span>
+  </div>
+
+  <!-- Sticky Header -->
+  <header class="fixed top-0 left-0 right-0 z-40 bg-cream-50/95 backdrop-blur-md border-b border-cream-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6">
+      <div class="flex items-center justify-between h-14 sm:h-16 gap-1.5 sm:gap-2.5">
+        <!-- Logo -->
+        <button id="logoBtn" class="flex items-center gap-2.5 text-left shrink-0 group">
+          <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-full gold-gradient flex items-center justify-center text-white shadow-sm shrink-0">
+            <span class="font-serif-display font-bold text-lg">L</span>
+          </div>
+          <div>
+            <div class="font-serif-display font-bold text-base sm:text-xl text-espresso-900 leading-none tracking-tight group-hover:text-gold-600 transition-colors">L'Éclat Beauté</div>
+            <div class="hidden sm:block text-[10px] uppercase tracking-[0.18em] text-espresso-400 mt-0.5">Mỹ phẩm chính hãng</div>
+          </div>
+        </button>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden lg:flex items-center gap-4 text-sm font-medium text-espresso-700">
+          <button data-nav-cat="Chăm sóc da" class="nav-cat-btn hover:text-gold-600 transition-colors py-1">Chăm sóc da</button>
+          <button data-nav-cat="Trang điểm" class="nav-cat-btn hover:text-gold-600 transition-colors py-1">Trang điểm</button>
+          <button data-nav-cat="Chống nắng" class="nav-cat-btn hover:text-gold-600 transition-colors py-1">Chống nắng</button>
+          <button id="navBrandsBtn" class="hover:text-gold-600 transition-colors py-1">Thương hiệu</button>
+          <button id="navLookupBtn" class="hover:text-gold-600 transition-colors py-1">Tra cứu</button>
+          <button id="navRoutineBtn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-gold-100 text-gold-700 hover:bg-gold-500 hover:text-white transition-all font-semibold">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+            Tư vấn Routine
+          </button>
+        </nav>
+
+        <!-- Quick Search -->
+        <div class="hidden md:flex flex-1 max-w-xs relative">
+          <i data-lucide="search" class="w-4 h-4 text-espresso-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          <input id="globalSearchInput" type="text" placeholder="Tìm sản phẩm, hãng, hoạt chất..."
+            class="w-full pl-9 pr-8 py-2 text-sm bg-white border border-cream-200 rounded-full focus:outline-none focus:border-gold-500 focus:ring-2 focus:ring-gold-100 placeholder:text-espresso-400 transition-all" />
+          <button id="clearSearchBtn" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-espresso-400 hover:text-espresso-900" title="Xóa tìm kiếm">
+            <i data-lucide="x" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+
+        <!-- Actions: Admin (Admin-only), Account/Login, Wishlist, Cart, Mobile Menu -->
+        <div class="flex items-center gap-0.5 sm:gap-1.5 shrink-0">
+          <button id="adminToggleBtn" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-full bg-espresso-900 text-gold-300 border border-gold-500/40 text-xs font-semibold hover:bg-espresso-700 transition-colors">
+            <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+            <span>Quản trị</span>
+          </button>
+          <button id="accountBtn" class="inline-flex items-center gap-1.5 p-2 sm:px-3 sm:py-1.5 rounded-full sm:border sm:border-cream-300 hover:bg-cream-100 sm:hover:border-gold-500 text-xs font-semibold text-espresso-700 transition-colors" title="Đăng nhập / Tài khoản">
+            <i data-lucide="user" class="w-4 h-4"></i>
+            <span id="accountBtnLabel" class="hidden sm:inline">Đăng nhập</span>
+          </button>
+          <button id="notifBtn" class="relative p-2 rounded-full hover:bg-cream-100 text-espresso-700 transition-colors" title="Thông báo khuyến mãi sản phẩm yêu thích">
+            <i data-lucide="bell" class="w-5 h-5"></i>
+            <span id="notifBadge" class="hidden absolute -top-0.5 -right-0.5 min-w-[17px] h-[17px] px-1 rounded-full bg-red-600 text-white text-[10px] font-bold flex items-center justify-center">0</span>
+          </button>
+          <button id="wishlistBtn" class="relative p-2 rounded-full hover:bg-cream-100 text-espresso-700 transition-colors" title="Sản phẩm yêu thích">
+            <i data-lucide="heart" class="w-5 h-5"></i>
+            <span id="wishlistBadge" class="hidden absolute -top-0.5 -right-0.5 min-w-[17px] h-[17px] px-1 rounded-full bg-rose-600 text-white text-[10px] font-bold flex items-center justify-center">0</span>
+          </button>
+          <button id="cartBtn" class="relative p-2 rounded-full hover:bg-cream-100 text-espresso-700 transition-colors" title="Giỏ hàng">
+            <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+            <span id="cartBadge" class="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-gold-600 text-white text-[10px] font-bold flex items-center justify-center">0</span>
+          </button>
+          <button id="mobileMenuBtn" class="lg:hidden p-2 rounded-full hover:bg-cream-100 text-espresso-700" title="Menu">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Search & Nav Drawer -->
+      <div id="mobileMenuPanel" class="hidden lg:hidden pb-4 pt-2 border-t border-cream-200 space-y-3">
+        <div class="relative">
+          <i data-lucide="search" class="w-4 h-4 text-espresso-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+          <input id="mobileSearchInput" type="text" placeholder="Tìm tên sản phẩm, hãng, thành phần..."
+            class="w-full pl-9 pr-4 py-2 text-sm bg-white border border-cream-200 rounded-full focus:outline-none focus:border-gold-500" />
+        </div>
+        <div class="flex flex-wrap gap-2 text-xs font-medium">
+          <button data-nav-cat="Chăm sóc da" class="nav-cat-btn px-3 py-1.5 rounded-full bg-white border border-cream-200">Chăm sóc da</button>
+          <button data-nav-cat="Trang điểm" class="nav-cat-btn px-3 py-1.5 rounded-full bg-white border border-cream-200">Trang điểm</button>
+          <button data-nav-cat="Chống nắng" class="nav-cat-btn px-3 py-1.5 rounded-full bg-white border border-cream-200">Chống nắng</button>
+          <button id="mobileBrandsBtn" class="px-3 py-1.5 rounded-full bg-white border border-cream-200">Thương hiệu</button>
+          <button id="mobileLookupBtn" class="px-3 py-1.5 rounded-full bg-white border border-cream-200">Tra cứu Đơn / Batch</button>
+          <button id="mobileRoutineBtn" class="px-3 py-1.5 rounded-full bg-gold-100 text-gold-700 font-semibold">Tư vấn Routine</button>
+          <button id="mobileAdminBtn" class="hidden px-3 py-1.5 rounded-full bg-espresso-900 text-gold-300 font-semibold">Quản trị Admin</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1">
+
+    <!-- VIEW 1: STOREFRONT (Home + Flash Sale + Brands + Catalog) -->
+    <div id="storefrontView">
+      <!-- Hero Banner -->
+      <section class="cream-hero-bg border-b border-cream-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-7 sm:py-10 lg:py-14 grid lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+          <div class="lg:col-span-7 space-y-5">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/80 border border-gold-300/60 text-xs font-medium text-gold-700">
+              <span class="w-2 h-2 rounded-full bg-gold-500"></span>
+              Bộ sưu tập chính hãng từ Bình dân, Trung cấp đến Cao cấp
+            </div>
+            <h1 class="font-serif-display text-3xl sm:text-4xl lg:text-5xl font-bold text-espresso-900 leading-[1.15]">
+              Vẻ đẹp tinh tế bắt đầu từ <span class="text-gold-600 italic font-medium">làn da được thấu hiểu</span>
+            </h1>
+            <p class="text-espresso-700 text-sm sm:text-base max-w-xl leading-relaxed">
+              Khám phá 22 dòng sản phẩm Chăm sóc da, Trang điểm và Chống nắng tuyển chọn — tích hợp kiểm tra xung đột hoạt chất, so sánh sản phẩm, tư vấn Routine và minh bạch hạn sử dụng từng lô.
+            </p>
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <button id="heroExploreBtn" class="px-6 py-3 rounded-full gold-gradient text-white text-sm font-semibold shadow-sm hover:opacity-95 transition-opacity">
+                Khám phá sản phẩm
+              </button>
+              <button id="heroRoutineBtn" class="px-6 py-3 rounded-full bg-white border border-espresso-900/20 text-espresso-900 text-sm font-semibold hover:border-gold-500 hover:text-gold-700 transition-colors inline-flex items-center gap-2">
+                <i data-lucide="wand-2" class="w-4 h-4 text-gold-600"></i>
+                Gợi ý Routine theo Ngân sách
+              </button>
+            </div>
+            <div class="grid grid-cols-3 gap-2.5 sm:gap-4 pt-4 border-t border-cream-200/80 max-w-lg">
+              <div>
+                <div class="font-serif-display font-bold text-lg text-espresso-900">100%</div>
+                <div class="text-xs text-espresso-500">Chính hãng có tem phụ</div>
+              </div>
+              <div>
+                <div class="font-serif-display font-bold text-lg text-espresso-900">3 Phân khúc</div>
+                <div class="text-xs text-espresso-500">Bình dân · Trung cấp · Cao cấp</div>
+              </div>
+              <div>
+                <div class="font-serif-display font-bold text-lg text-espresso-900">Cảnh báo AI</div>
+                <div class="text-xs text-espresso-500">Kiểm tra xung đột hoạt chất</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Editorial SVG Visual Showcase -->
+          <div class="lg:col-span-5 flex justify-center">
+            <div class="relative w-full max-w-md rounded-3xl bg-white p-6 shadow-lg border border-cream-200">
+              <svg viewBox="0 0 420 320" class="w-full h-auto rounded-2xl" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="bgTrav" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#F7F1E5"/>
+                    <stop offset="100%" stop-color="#EADDC8"/>
+                  </linearGradient>
+                  <linearGradient id="amberBottle" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#5C3415"/>
+                    <stop offset="45%" stop-color="#9A5B25"/>
+                    <stop offset="100%" stop-color="#3E200B"/>
+                  </linearGradient>
+                  <linearGradient id="goldCap" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#A87E32"/>
+                    <stop offset="50%" stop-color="#E7CE93"/>
+                    <stop offset="100%" stop-color="#9A7025"/>
+                  </linearGradient>
+                  <linearGradient id="creamJar" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#F4EFE6"/>
+                    <stop offset="50%" stop-color="#FFFFFF"/>
+                    <stop offset="100%" stop-color="#E5DAC7"/>
+                  </linearGradient>
+                </defs>
+                <rect width="420" height="320" rx="18" fill="url(#bgTrav)"/>
+                <circle cx="330" cy="70" r="90" fill="#FFFFFF" opacity="0.35"/>
+                <ellipse cx="210" cy="272" rx="150" ry="18" fill="#2C1E16" opacity="0.1"/>
+                <rect x="108" y="112" width="68" height="145" rx="12" fill="url(#amberBottle)"/>
+                <rect x="116" y="148" width="52" height="76" rx="4" fill="#FAF7F2" opacity="0.92"/>
+                <text x="142" y="176" text-anchor="middle" font-size="8" font-family="Georgia,serif" fill="#2C1E16" font-weight="bold">SÉRUM</text>
+                <text x="142" y="191" text-anchor="middle" font-size="6.5" fill="#8C6520">ÉCLAT 10%</text>
+                <line x1="126" y1="204" x2="158" y2="204" stroke="#C59B49" stroke-width="1"/>
+                <rect x="128" y="92" width="28" height="22" rx="3" fill="url(#goldCap)"/>
+                <rect x="135" y="64" width="14" height="30" rx="7" fill="#2C1E16"/>
+                <rect x="195" y="192" width="102" height="68" rx="14" fill="url(#creamJar)" stroke="#D8C9B4" stroke-width="1"/>
+                <rect x="192" y="172" width="108" height="24" rx="8" fill="url(#goldCap)"/>
+                <text x="246" y="230" text-anchor="middle" font-size="9" font-family="Georgia,serif" fill="#2C1E16" font-weight="bold">CRÈME RICHE</text>
+                <rect x="318" y="168" width="28" height="90" rx="4" fill="url(#goldCap)"/>
+                <rect x="321" y="128" width="22" height="42" rx="2" fill="#2C1E16"/>
+                <path d="M323 128 L323 104 C323 94 341 88 341 102 L341 128 Z" fill="#A62C3B"/>
+                <rect x="318" y="206" width="28" height="8" fill="#2C1E16" opacity="0.2"/>
+              </svg>
+              <div class="mt-4 flex items-center justify-between text-xs text-espresso-500">
+                <span class="font-medium text-espresso-900">Tuyển chọn 22 sản phẩm chính hãng</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-gold-100 text-gold-700 font-semibold">Mới cập nhật</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FLASH SALE SECTION (Managed in Admin > Flash Sale) -->
+      <section id="flashSaleSection" class="scroll-mt-20 hidden max-w-7xl mx-auto px-3 sm:px-6 pt-6 sm:pt-8">
+        <div class="rounded-3xl bg-gradient-to-r from-espresso-900 via-espresso-700 to-espresso-900 text-cream-50 p-4 sm:p-6 shadow-md border border-gold-500/40 overflow-hidden">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4 sm:mb-5">
+            <div class="min-w-0">
+              <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-red-600 text-white text-[10px] font-bold uppercase tracking-wider">
+                <i data-lucide="zap" class="w-3 h-3 shrink-0"></i> Flash Sale Chính Hãng
+              </div>
+              <h2 class="font-serif-display text-xl sm:text-2xl font-bold text-white mt-1 leading-snug">Deal Hot &amp; Xả Lô Cận Date Giá Hời</h2>
+              <p class="text-xs text-cream-200/80 mt-0.5">Cập nhật trực tiếp từ mục Quản trị Flash Sale · Minh bạch hạn sử dụng</p>
+            </div>
+          </div>
+          <div id="flashSaleGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4"></div>
+        </div>
+      </section>
+
+      <!-- Featured Brands by Segment -->
+      <section id="brandsSection" class="scroll-mt-20 max-w-7xl mx-auto px-4 sm:px-6 py-10 border-b border-cream-200">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
+          <div>
+            <p class="text-xs uppercase tracking-[0.2em] text-gold-600 font-semibold">Đối tác chính thức</p>
+            <h2 class="font-serif-display text-2xl sm:text-3xl font-bold text-espresso-900 mt-1">Thương hiệu nổi bật theo phân khúc</h2>
+          </div>
+          <p class="text-xs sm:text-sm text-espresso-500">Bấm vào từng hãng hoặc phân khúc để lọc nhanh sản phẩm tương ứng</p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-5">
+          <div class="rounded-2xl bg-white border border-cream-200 p-5 shadow-sm hover:border-gold-300 transition-colors">
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-3 py-1 rounded-full bg-cream-100 text-espresso-700 text-xs font-semibold">Phân khúc Bình dân</span>
+              <button data-segment-quick="Bình dân" class="text-xs font-semibold text-gold-600 hover:underline">Xem tất cả →</button>
+            </div>
+            <p class="text-xs text-espresso-500 mb-3.5">Giá dưới 300.000đ · Hiệu quả thiết thực mỗi ngày</p>
+            <div class="flex flex-wrap gap-2">
+              <button data-brand-quick="L'Oréal" class="brand-pill px-3 py-1.5 rounded-lg border border-cream-200 text-xs font-semibold text-espresso-900 hover:bg-gold-100 hover:border-gold-500 transition-colors">L'Oréal</button>
+              <button data-brand-quick="Maybelline" class="brand-pill px-3 py-1.5 rounded-lg border border-cream-200 text-xs font-semibold text-espresso-900 hover:bg-gold-100 hover:border-gold-500 transition-colors">Maybelline</button>
+              <button data-brand-quick="Simple" class="brand-pill px-3 py-1.5 rounded-lg border border-cream-200 text-xs font-semibold text-espresso-900 hover:bg-gold-100 hover:border-gold-500 transition-colors">Simple</button>
+              <button data-brand-quick="Cocoon" class="brand-pill px-3 py-1.5 rounded-lg border border-cream-200 text-xs font-semibold text-espresso-900 hover:bg-gold-100 hover:border-gold-500 transition-colors">Cocoon</button>
+              <button data-brand-quick="Garnier" class="brand-pill px-3 py-1.5 rounded-lg border border-cream-200 text-xs font-semibold text-espresso-900 hover:bg-gold-100 hover:border-gold-500 transition-colors">Garnier</button>
+              <button data-brand-quick="CeraVe" class="brand-pill px-3 py-1.5 rounded-lg border border-cream-200 text-xs font-semibold text-espresso-900 hover:bg-gold-100 hover:border-gold-500 transition-colors">CeraVe</button>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-white border border-cream-200 p-5 shadow-sm hover:border-gold-300 transition-colors">
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-3 py-1 rounded-full bg-gold-100 text-gold-700 text-xs font-semibold">Phân khúc Trung cấp</span>
+              <button data-segment-quick="Trung cấp" class="text-xs font-semibold text-gold-600 hover:underline">Xem tất cả →</button>
+            </div>
+            <p class="text-xs text-espresso-500 mb-3.5">300.000đ – 1.000.000đ · Chuẩn da liễu chuyên sâu</p>
+            <div class="flex flex-wrap gap-2">
+              <button data-brand-quick="La Roche-Posay" class="brand-pill px-3 py-1.5 rounded-lg border border-cream-200 text-xs font-semibold text-espresso-900 hover:bg-gold-100 hover:border-gold-500 transition-colors">La Roche-Posay</button>
+              <button data-brand-quick="Paula's Choice" class="brand-pill px-3 py-1.5 rounded-lg border border-cream-200 text-xs font-semibold text-espresso-900 hover:bg-gold-100 hover:border-gold-500 transition-colors">Paula's Choice</button>
+              <button data-brand-quick="Bioderma" class="brand-pill px-3 py-1.5 rounded-lg border border-cream-200 text-xs font-semibold text-espresso-900 hover:bg-gold-100 hover:border-gold-500 transition-colors">Bioderma</button>
+              <button data-brand-quick="Vichy" class="brand-pill px-3 py-1.5 rounded-lg border border-cream-200 text-xs font-semibold text-espresso-900 hover:bg-gold-100 hover:border-gold-500 transition-colors">Vichy</button>
+              <button data-brand-quick="Klairs" class="brand-pill px-3 py-1.5 rounded-lg border border-cream-200 text-xs font-semibold text-espresso-900 hover:bg-gold-100 hover:border-gold-500 transition-colors">Klairs</button>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-espresso-900 text-cream-50 border border-espresso-700 p-5 shadow-sm">
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-3 py-1 rounded-full bg-gold-500/20 text-gold-300 border border-gold-500/40 text-xs font-semibold">Phân khúc Cao cấp</span>
+              <button data-segment-quick="Cao cấp" class="text-xs font-semibold text-gold-300 hover:underline">Xem tất cả →</button>
+            </div>
+            <p class="text-xs text-cream-200/80 mb-3.5">Trên 1.000.000đ · Di sản làm đẹp xa xỉ toàn cầu</p>
+            <div class="flex flex-wrap gap-2">
+              <button data-brand-quick="Lancôme" class="brand-pill px-3 py-1.5 rounded-lg border border-espresso-700 bg-espresso-700/40 text-xs font-semibold text-cream-50 hover:bg-gold-500 hover:text-white transition-colors">Lancôme</button>
+              <button data-brand-quick="Estée Lauder" class="brand-pill px-3 py-1.5 rounded-lg border border-espresso-700 bg-espresso-700/40 text-xs font-semibold text-cream-50 hover:bg-gold-500 hover:text-white transition-colors">Estée Lauder</button>
+              <button data-brand-quick="Kiehl's" class="brand-pill px-3 py-1.5 rounded-lg border border-espresso-700 bg-espresso-700/40 text-xs font-semibold text-cream-50 hover:bg-gold-500 hover:text-white transition-colors">Kiehl's</button>
+              <button data-brand-quick="Dior Beauty" class="brand-pill px-3 py-1.5 rounded-lg border border-espresso-700 bg-espresso-700/40 text-xs font-semibold text-cream-50 hover:bg-gold-500 hover:text-white transition-colors">Dior Beauty</button>
+              <button data-brand-quick="YSL Beauty" class="brand-pill px-3 py-1.5 rounded-lg border border-espresso-700 bg-espresso-700/40 text-xs font-semibold text-cream-50 hover:bg-gold-500 hover:text-white transition-colors">YSL Beauty</button>
+              <button data-brand-quick="Shu Uemura" class="brand-pill px-3 py-1.5 rounded-lg border border-espresso-700 bg-espresso-700/40 text-xs font-semibold text-cream-50 hover:bg-gold-500 hover:text-white transition-colors">Shu Uemura</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Catalog + Deep Filters -->
+      <section id="catalogSection" class="scroll-mt-20 max-w-7xl mx-auto px-4 sm:px-6 py-10">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+          <div>
+            <h2 class="font-serif-display text-2xl sm:text-3xl font-bold text-espresso-900">Danh mục Mỹ phẩm chính hãng</h2>
+            <p id="catalogResultCount" class="text-sm text-espresso-500 mt-1">Đang hiển thị 22 sản phẩm</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button id="toggleFilterMobileBtn" class="lg:hidden inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-cream-200 text-xs font-semibold text-espresso-900">
+              <i data-lucide="sliders-horizontal" class="w-4 h-4 text-gold-600"></i>
+              Bộ lọc chuyên sâu
+            </button>
+            <select id="sortSelect" class="px-4 py-2 rounded-full bg-white border border-cream-200 text-xs sm:text-sm font-medium text-espresso-900 focus:outline-none focus:border-gold-500">
+              <option value="featured">Sắp xếp: Nổi bật</option>
+              <option value="price-asc">Giá: Thấp đến Cao</option>
+              <option value="price-desc">Giá: Cao đến Thấp</option>
+              <option value="rating-desc">Đánh giá cao nhất</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="activeFilterChips" class="flex flex-wrap items-center gap-2 mb-6"></div>
+
+        <div class="grid lg:grid-cols-12 gap-7 items-start">
+          <aside id="filterSidebar" class="hidden lg:block lg:col-span-3 bg-white rounded-2xl border border-cream-200 p-4 sm:p-5 space-y-5 sm:space-y-6 lg:sticky lg:top-20 mb-4 lg:mb-0">
+            <div class="flex items-center justify-between pb-3 border-b border-cream-200">
+              <h3 class="font-semibold text-sm text-espresso-900 flex items-center gap-2">
+                <i data-lucide="filter" class="w-4 h-4 text-gold-600"></i>
+                Bộ lọc chuyên sâu
+              </h3>
+              <button id="resetFiltersBtn" class="text-xs font-semibold text-gold-600 hover:underline">Đặt lại</button>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-espresso-500 mb-2.5">Danh mục</label>
+              <div class="space-y-1.5 text-sm">
+                <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="filterCat" value="Tất cả" checked class="accent-gold-600" /> <span>Tất cả</span></label>
+                <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="filterCat" value="Chăm sóc da" class="accent-gold-600" /> <span>Chăm sóc da</span></label>
+                <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="filterCat" value="Trang điểm" class="accent-gold-600" /> <span>Trang điểm</span></label>
+                <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="filterCat" value="Chống nắng" class="accent-gold-600" /> <span>Chống nắng</span></label>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-espresso-500 mb-2.5">Phân khúc giá</label>
+              <div class="space-y-1.5 text-sm mb-3">
+                <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="filterSegment" value="Tất cả" checked class="accent-gold-600" /> <span>Tất cả phân khúc</span></label>
+                <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="filterSegment" value="Bình dân" class="accent-gold-600" /> <span>Bình dân (&lt; 300k)</span></label>
+                <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="filterSegment" value="Trung cấp" class="accent-gold-600" /> <span>Trung cấp (300k – 1tr)</span></label>
+                <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="filterSegment" value="Cao cấp" class="accent-gold-600" /> <span>Cao cấp (&gt; 1 triệu)</span></label>
+              </div>
+              <div class="pt-2 border-t border-cream-100">
+                <div class="flex justify-between text-xs text-espresso-700 mb-1.5">
+                  <span>Giá tối đa:</span>
+                  <strong id="maxPriceLabel" class="text-gold-700">3.500.000đ</strong>
+                </div>
+                <input id="maxPriceSlider" type="range" min="200000" max="3500000" step="50000" value="3500000" class="w-full h-1.5 bg-cream-200 rounded-lg appearance-none cursor-pointer" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-espresso-500 mb-2">Thương hiệu</label>
+              <select id="filterBrandSelect" class="w-full px-3 py-2 text-sm bg-cream-50 border border-cream-200 rounded-xl focus:outline-none focus:border-gold-500">
+                <option value="Tất cả">Tất cả thương hiệu</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-espresso-500 mb-2">Xuất xứ</label>
+              <div id="originCheckboxes" class="space-y-1.5 text-sm"></div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-espresso-500 mb-2">Loại da phù hợp</label>
+              <div id="skinTypeCheckboxes" class="space-y-1.5 text-sm"></div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-espresso-500 mb-2">Hoạt chất chính</label>
+              <div id="activeCheckboxes" class="space-y-1.5 text-sm"></div>
+            </div>
+          </aside>
+
+          <div class="lg:col-span-9">
+            <div id="productGrid" class="grid grid-cols-2 sm:grid-cols-2 xl:grid-cols-3 gap-3 sm:gap-5"></div>
+            <div id="emptyCatalogState" class="hidden text-center py-16 bg-white rounded-2xl border border-cream-200">
+              <i data-lucide="search-x" class="w-10 h-10 text-espresso-400 mx-auto mb-3"></i>
+              <h3 class="font-serif-display text-lg font-bold text-espresso-900">Không tìm thấy sản phẩm phù hợp</h3>
+              <p class="text-sm text-espresso-500 mt-1 mb-4">Hãy thử nới lỏng bộ lọc giá, loại da hoặc từ khóa tìm kiếm.</p>
+              <button id="emptyResetBtn" class="px-5 py-2 rounded-full gold-gradient text-white text-xs font-semibold">Xóa tất cả bộ lọc</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RECENTLY VIEWED PRODUCTS -->
+      <section id="recentlyViewedSection" class="hidden max-w-7xl mx-auto px-4 sm:px-6 pb-10">
+        <div class="pt-8 border-t border-cream-200">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="font-serif-display text-xl font-bold text-espresso-900">Sản phẩm bạn vừa xem gần đây</h3>
+            <button id="clearRecentBtn" class="text-xs font-semibold text-espresso-400 hover:text-espresso-900">Xóa lịch sử xem</button>
+          </div>
+          <div id="recentlyViewedGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- VIEW 2: ROUTINE BUILDER -->
+    <section id="routineView" class="scroll-mt-20 hidden max-w-6xl mx-auto px-4 sm:px-6 py-10 fade-in">
+      <div class="mb-6 flex items-center justify-between gap-4">
+        <div>
+          <button id="backFromRoutineBtn" class="text-xs font-semibold text-gold-600 hover:underline inline-flex items-center gap-1 mb-2">
+            <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> Quay lại cửa hàng
+          </button>
+          <h2 class="font-serif-display text-2xl sm:text-3xl font-bold text-espresso-900">Gợi ý Routine Mỹ phẩm theo Loại da &amp; Ngân sách</h2>
+          <p class="text-sm text-espresso-500 mt-1">Hệ thống tự động phối hợp trọn bộ 4 bước chuẩn da liễu từ kho sản phẩm chính hãng hiện có.</p>
+        </div>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-7 items-start">
+        <div class="lg:col-span-4 bg-white rounded-2xl border border-cream-200 p-6 space-y-5 shadow-sm">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-espresso-500 mb-2">1. Loại da của bạn</label>
+            <div id="routineSkinGroup" class="grid grid-cols-2 gap-2"></div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-espresso-500 mb-2">2. Vấn đề da cần cải thiện</label>
+            <div id="routineConcernGroup" class="grid grid-cols-2 gap-2"></div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-espresso-500 mb-2">3. Mức đầu tư mong muốn</label>
+            <div id="routineBudgetGroup" class="space-y-2"></div>
+          </div>
+          <button id="generateRoutineBtn" class="w-full py-3 rounded-full gold-gradient text-white text-sm font-semibold shadow-sm hover:opacity-95 transition-opacity inline-flex items-center justify-center gap-2">
+            <i data-lucide="sparkles" class="w-4 h-4"></i>
+            Tạo Routine Gợi ý
+          </button>
+        </div>
+
+        <div class="lg:col-span-8 bg-white rounded-2xl border border-cream-200 p-6 shadow-sm">
+          <div id="routineOutputHeader" class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-cream-200">
+            <div>
+              <span class="text-xs font-semibold uppercase tracking-wider text-gold-600">Phác đồ đề xuất 4 bước</span>
+              <h3 id="routineSummaryTitle" class="font-serif-display text-xl font-bold text-espresso-900 mt-0.5">Làm sạch – Tinh chất – Dưỡng ẩm – Chống nắng</h3>
+              <p id="routineRationale" class="text-xs text-espresso-500 mt-1"></p>
+            </div>
+            <div class="text-left sm:text-right shrink-0">
+              <div class="text-xs text-espresso-500">Tổng giá trị trọn bộ</div>
+              <div id="routineTotalPrice" class="font-serif-display text-2xl font-bold text-gold-700">0đ</div>
+            </div>
+          </div>
+          <div id="routineStepsGrid" class="grid sm:grid-cols-2 gap-4 py-5"></div>
+          <div id="routineScheduleBox" class="mb-5 p-4 rounded-2xl bg-cream-50 border border-cream-200 space-y-2.5 text-xs"></div>
+          <div class="pt-4 border-t border-cream-200 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <p class="text-xs text-espresso-500">Tất cả sản phẩm đều được kiểm tra tồn kho thực tế trước khi thêm vào giỏ.</p>
+            <button id="addFullRoutineBtn" class="w-full sm:w-auto px-6 py-3 rounded-full bg-espresso-900 text-cream-50 text-sm font-semibold hover:bg-gold-600 transition-colors inline-flex items-center justify-center gap-2">
+              <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+              Thêm trọn bộ vào giỏ hàng
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: ADMIN DASHBOARD (Restricted to Admin Role) -->
+    <section id="adminView" class="scroll-mt-20 hidden max-w-7xl mx-auto px-4 sm:px-6 py-8 fade-in">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+        <div>
+          <button id="backFromAdminBtn" class="text-xs font-semibold text-gold-600 hover:underline inline-flex items-center gap-1 mb-1.5">
+            <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> Quay lại cửa hàng
+          </button>
+          <div class="flex items-center gap-2.5">
+            <h2 class="font-serif-display text-2xl sm:text-3xl font-bold text-espresso-900">Trang Quản trị L'Éclat Beauté</h2>
+            <span class="px-2.5 py-0.5 rounded-full bg-espresso-900 text-gold-300 text-[11px] font-semibold">Admin Mode</span>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button data-admin-tab="overview" class="admin-tab-btn px-4 py-2 rounded-full text-xs font-semibold bg-espresso-900 text-cream-50">Tổng quan &amp; Doanh thu</button>
+          <button data-admin-tab="products" class="admin-tab-btn px-4 py-2 rounded-full text-xs font-semibold bg-white border border-cream-200 text-espresso-700">Sản phẩm</button>
+          <button data-admin-tab="flashsale" class="admin-tab-btn px-4 py-2 rounded-full text-xs font-semibold bg-white border border-cream-200 text-espresso-700 inline-flex items-center gap-1">⚡ Flash Sale</button>
+          <button data-admin-tab="batches" class="admin-tab-btn px-4 py-2 rounded-full text-xs font-semibold bg-white border border-cream-200 text-espresso-700 inline-flex items-center gap-1.5">
+            Lô hàng &amp; HSD
+            <span id="nearExpiryBadge" class="px-1.5 py-0.5 rounded-full bg-red-600 text-white text-[10px]">0</span>
+          </button>
+          <button data-admin-tab="orders" class="admin-tab-btn px-4 py-2 rounded-full text-xs font-semibold bg-white border border-cream-200 text-espresso-700">Đơn hàng</button>
+          <button data-admin-tab="vouchers" class="admin-tab-btn px-4 py-2 rounded-full text-xs font-semibold bg-white border border-cream-200 text-espresso-700">Mã giảm giá</button>
+          <button data-admin-tab="users" class="admin-tab-btn px-4 py-2 rounded-full text-xs font-semibold bg-white border border-cream-200 text-espresso-700">Tài khoản (DB)</button>
+          <button id="resetDemoDataBtn" class="px-3 py-2 rounded-full text-xs font-semibold bg-red-50 border border-red-200 text-red-700 hover:bg-red-100" title="Khôi phục dữ liệu mẫu ban đầu">Khôi phục mẫu</button>
+        </div>
+      </div>
+
+      <!-- Admin Tab 1: Overview & Revenue Chart -->
+      <div id="adminTabOverview" class="space-y-6">
+        <div id="adminKpis" class="grid grid-cols-2 lg:grid-cols-4 gap-4"></div>
+        <div class="grid lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-7 bg-white rounded-2xl border border-cream-200 p-5">
+            <h3 class="font-semibold text-sm text-espresso-900 mb-1">Doanh thu theo phân khúc thương hiệu</h3>
+            <p class="text-xs text-espresso-500 mb-4">Tổng hợp từ các đơn hàng thực tế và đơn mẫu (Đơn vị: VNĐ)</p>
+            <div class="relative h-72">
+              <canvas id="revenueSegmentChart"></canvas>
+            </div>
+          </div>
+          <div class="lg:col-span-5 bg-white rounded-2xl border border-cream-200 p-5">
+            <h3 class="font-semibold text-sm text-espresso-900 mb-1">Cảnh báo lô hàng cận date (&lt; 30 ngày)</h3>
+            <p class="text-xs text-espresso-500 mb-4">Có thể đẩy ngay lên Flash Sale (-40%) tại tab Lô hàng &amp; HSD</p>
+            <div id="overviewExpiryList" class="space-y-2.5 max-h-64 overflow-y-auto scrollbar-thin"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Admin Tab 2: Products Management -->
+      <div id="adminTabProducts" class="hidden space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <h3 class="font-semibold text-base text-espresso-900">Danh sách sản phẩm mỹ phẩm</h3>
+          <div class="flex flex-wrap gap-2">
+            <button id="exportProductsCsvBtn" class="px-4 py-2 rounded-full bg-white border border-cream-300 text-espresso-900 text-xs font-semibold hover:border-gold-500 inline-flex items-center gap-1.5">
+              <i data-lucide="download" class="w-3.5 h-3.5"></i> Xuất tồn kho (.csv)
+            </button>
+            <button id="openAddProductModalBtn" class="px-4 py-2 rounded-full gold-gradient text-white text-xs font-semibold inline-flex items-center gap-1.5">
+              <i data-lucide="plus" class="w-4 h-4"></i> Thêm sản phẩm mới
+            </button>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl border border-cream-200 overflow-x-auto">
+          <table class="w-full min-w-[640px] text-left text-xs sm:text-sm">
+            <thead class="bg-cream-100 text-espresso-700 font-semibold border-b border-cream-200">
+              <tr>
+                <th class="p-3.5">Sản phẩm &amp; Hãng</th>
+                <th class="p-3.5">Phân khúc</th>
+                <th class="p-3.5">Danh mục</th>
+                <th class="p-3.5">Biến thể &amp; Tồn kho</th>
+                <th class="p-3.5">Giá bán</th>
+                <th class="p-3.5 text-right">Thao tác</th>
+              </tr>
+            </thead>
+            <tbody id="adminProductTableBody" class="divide-y divide-cream-100"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Admin Tab: Flash Sale Management (Add / Edit / Delete) -->
+      <div id="adminTabFlashSale" class="hidden space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h3 class="font-semibold text-base text-espresso-900">Quản lý Sản phẩm Flash Sale</h3>
+            <p class="text-xs text-espresso-500">Thêm, chỉnh sửa mức giảm (%) hoặc xóa sản phẩm Flash Sale hiển thị trên trang chủ</p>
+          </div>
+        </div>
+
+        <form id="flashSaleForm" class="scroll-mt-20 bg-white rounded-2xl border border-gold-300 p-4 grid grid-cols-1 sm:grid-cols-12 gap-3 items-end text-xs">
+          <input type="hidden" id="fsEditId" />
+          <div class="sm:col-span-4">
+            <label class="block font-semibold text-espresso-700 mb-1">Chọn sản phẩm *</label>
+            <select id="fsProductSelect" required class="w-full px-3 py-2 rounded-xl border border-cream-200 bg-cream-50"></select>
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block font-semibold text-espresso-700 mb-1">Giảm giá (%) *</label>
+            <input id="fsDiscountPct" type="number" min="5" max="80" value="40" required class="w-full px-3 py-2 rounded-xl border border-cream-200 bg-cream-50" />
+          </div>
+          <div class="sm:col-span-3">
+            <label class="block font-semibold text-espresso-700 mb-1">Nhãn / Lý do Sale</label>
+            <input id="fsLabel" type="text" value="Xả lô cận date" required class="w-full px-3 py-2 rounded-xl border border-cream-200 bg-cream-50" />
+          </div>
+          <div class="sm:col-span-3">
+            <label class="block font-semibold text-espresso-700 mb-1">HSD / Hạn Sale *</label>
+            <input id="fsEndDate" type="date" value="2026-12-20" required class="w-full px-3 py-2 rounded-xl border border-cream-200 bg-cream-50" />
+          </div>
+          <div class="sm:col-span-12 flex flex-wrap items-center justify-end gap-2 pt-1">
+            <button type="button" id="fsCancelEditBtn" class="hidden px-4 py-2 rounded-xl border border-cream-300 text-espresso-700 font-semibold hover:bg-cream-100">Hủy sửa</button>
+            <button type="submit" id="fsSubmitBtn" class="px-5 py-2 rounded-xl gold-gradient text-white font-semibold hover:opacity-95">+ Thêm vào Flash Sale</button>
+          </div>
+        </form>
+
+        <div class="bg-white rounded-2xl border border-cream-200 overflow-x-auto">
+          <table class="w-full min-w-[640px] text-left text-xs sm:text-sm">
+            <thead class="bg-cream-100 text-espresso-700 font-semibold border-b border-cream-200">
+              <tr>
+                <th class="p-3.5">Sản phẩm</th>
+                <th class="p-3.5">Mức giảm</th>
+                <th class="p-3.5">Giá gốc → Giá Sale</th>
+                <th class="p-3.5">Nhãn / HSD</th>
+                <th class="p-3.5">Trạng thái</th>
+                <th class="p-3.5 text-right">Thao tác</th>
+              </tr>
+            </thead>
+            <tbody id="adminFlashSaleTableBody" class="divide-y divide-cream-100"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Admin Tab 3: Batches & Expiry + Flash Sale Toggle -->
+      <div id="adminTabBatches" class="hidden space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-3">
+            <h3 class="font-semibold text-base text-espresso-900">Quản lý Lô hàng &amp; Hạn sử dụng</h3>
+            <label class="inline-flex items-center gap-2 text-xs font-medium bg-red-50 text-red-700 px-3 py-1.5 rounded-full border border-red-200 cursor-pointer">
+              <input id="filterNearExpiryOnly" type="checkbox" class="accent-red-600" />
+              Chỉ hiện cận date (&lt; 30 ngày)
+            </label>
+          </div>
+          <button id="openAddBatchModalBtn" class="px-4 py-2 rounded-full gold-gradient text-white text-xs font-semibold inline-flex items-center gap-1.5">
+            <i data-lucide="package-plus" class="w-4 h-4"></i> Nhập lô hàng mới
+          </button>
+        </div>
+        <div class="bg-white rounded-2xl border border-cream-200 overflow-x-auto">
+          <table class="w-full min-w-[640px] text-left text-xs sm:text-sm">
+            <thead class="bg-cream-100 text-espresso-700 font-semibold border-b border-cream-200">
+              <tr>
+                <th class="p-3.5">Mã lô</th>
+                <th class="p-3.5">Sản phẩm / Biến thể</th>
+                <th class="p-3.5">SL còn</th>
+                <th class="p-3.5">Hạn sử dụng</th>
+                <th class="p-3.5">Trạng thái HSD</th>
+                <th class="p-3.5 text-right">Xả kho Flash Sale</th>
+              </tr>
+            </thead>
+            <tbody id="adminBatchTableBody" class="divide-y divide-cream-100"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Admin Tab 4: Orders + Export CSV + Print Packing Slip -->
+      <div id="adminTabOrders" class="hidden space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <h3 class="font-semibold text-base text-espresso-900">Quản lý Đơn hàng</h3>
+          <button id="exportOrdersCsvBtn" class="px-4 py-2 rounded-full bg-white border border-cream-300 text-espresso-900 text-xs font-semibold hover:border-gold-500 inline-flex items-center gap-1.5">
+            <i data-lucide="file-spreadsheet" class="w-4 h-4 text-emerald-700"></i> Xuất danh sách đơn (.csv)
+          </button>
+        </div>
+        <div class="bg-white rounded-2xl border border-cream-200 overflow-x-auto">
+          <table class="w-full min-w-[640px] text-left text-xs sm:text-sm">
+            <thead class="bg-cream-100 text-espresso-700 font-semibold border-b border-cream-200">
+              <tr>
+                <th class="p-3.5">Mã đơn</th>
+                <th class="p-3.5">Khách hàng</th>
+                <th class="p-3.5">Sản phẩm</th>
+                <th class="p-3.5">Thanh toán</th>
+                <th class="p-3.5">Tổng tiền</th>
+                <th class="p-3.5">Trạng thái</th>
+                <th class="p-3.5 text-right">Hóa đơn</th>
+              </tr>
+            </thead>
+            <tbody id="adminOrderTableBody" class="divide-y divide-cream-100"></tbody>
+          </table>
+        </div>
+      </div>
+      <!-- Admin Tab 5: Vouchers Management -->
+      <div id="adminTabVouchers" class="hidden space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <h3 class="font-semibold text-base text-espresso-900">Quản lý Mã giảm giá (Voucher)</h3>
+        </div>
+        <form id="addVoucherForm" class="bg-white rounded-2xl border border-cream-200 p-4 grid sm:grid-cols-6 gap-3 items-end text-xs">
+          <div>
+            <label class="block font-semibold text-espresso-700 mb-1">Mã Voucher *</label>
+            <input id="avCode" type="text" required placeholder="VD: SUMMER20" class="w-full px-3 py-2 rounded-xl border border-cream-200 bg-cream-50 uppercase" />
+          </div>
+          <div>
+            <label class="block font-semibold text-espresso-700 mb-1">Loại giảm</label>
+            <select id="avType" class="w-full px-3 py-2 rounded-xl border border-cream-200 bg-cream-50">
+              <option value="percent">Theo %</option>
+              <option value="fixed">Tiền mặt (VNĐ)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-semibold text-espresso-700 mb-1">Giá trị *</label>
+            <input id="avValue" type="number" min="1" required placeholder="15 hoặc 100000" class="w-full px-3 py-2 rounded-xl border border-cream-200 bg-cream-50" />
+          </div>
+          <div>
+            <label class="block font-semibold text-espresso-700 mb-1">Đơn tối thiểu</label>
+            <input id="avMin" type="number" min="0" value="300000" required class="w-full px-3 py-2 rounded-xl border border-cream-200 bg-cream-50" />
+          </div>
+          <div>
+            <label class="block font-semibold text-espresso-700 mb-1">Áp dụng phân khúc</label>
+            <select id="avSegment" class="w-full px-3 py-2 rounded-xl border border-cream-200 bg-cream-50">
+              <option value="Tất cả">Tất cả</option>
+              <option value="Bình dân">Bình dân</option>
+              <option value="Trung cấp">Trung cấp</option>
+              <option value="Cao cấp">Cao cấp</option>
+            </select>
+          </div>
+          <button type="submit" class="py-2 px-4 rounded-xl gold-gradient text-white font-semibold hover:opacity-95">Tạo mã mới</button>
+        </form>
+        <div class="bg-white rounded-2xl border border-cream-200 overflow-x-auto">
+          <table class="w-full min-w-[640px] text-left text-xs sm:text-sm">
+            <thead class="bg-cream-100 text-espresso-700 font-semibold border-b border-cream-200">
+              <tr>
+                <th class="p-3.5">Mã</th>
+                <th class="p-3.5">Mức giảm</th>
+                <th class="p-3.5">Đơn tối thiểu</th>
+                <th class="p-3.5">Phân khúc</th>
+                <th class="p-3.5">Trạng thái</th>
+                <th class="p-3.5 text-right">Thao tác</th>
+              </tr>
+            </thead>
+            <tbody id="adminVoucherTableBody" class="divide-y divide-cream-100"></tbody>
+          </table>
+        </div>
+      </div>
+      <!-- Admin Tab 6: Users Database & Google Sheets Auto-Sync -->
+      <div id="adminTabUsers" class="hidden space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h3 class="font-semibold text-base text-espresso-900">Cơ sở dữ liệu Tài khoản (Users DB)</h3>
+            <p class="text-xs text-espresso-500">Tự động lưu mọi tài khoản đăng ký / đăng nhập (Email, Google, Facebook) và đồng bộ sang Google Sheets</p>
+          </div>
+          <button id="exportUsersCsvBtn" class="px-4 py-2 rounded-full bg-white border border-cream-300 text-espresso-900 text-xs font-semibold hover:border-gold-500 inline-flex items-center gap-1.5">
+            <i data-lucide="file-spreadsheet" class="w-4 h-4 text-emerald-700"></i> Xuất danh sách Acc (.csv)
+          </button>
+        </div>
+
+        <!-- Google Sheets Webhook Config -->
+        <div class="bg-white rounded-2xl border border-gold-300 p-4 space-y-3 text-xs">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="font-bold text-espresso-900 flex items-center gap-1.5">
+              <i data-lucide="sheet" class="w-4 h-4 text-emerald-700"></i> Tự động đồng bộ sang Google Sheets (Apps Script Webhook)
+            </div>
+            <span id="sheetSyncStatus" class="px-2.5 py-0.5 rounded-full bg-cream-100 text-espresso-600 font-semibold">Chưa cấu hình URL</span>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input id="sheetWebhookInput" type="url" placeholder="Dán URL Google Apps Script Web App (https://script.google.com/macros/s/.../exec)"
+              class="flex-1 px-3.5 py-2 rounded-xl border border-cream-200 bg-cream-50 focus:outline-none focus:border-gold-500" />
+            <button id="saveSheetWebhookBtn" class="px-4 py-2 rounded-xl bg-espresso-900 text-cream-50 font-semibold hover:bg-gold-600 shrink-0">Lưu cấu hình</button>
+            <button id="syncAllUsersSheetBtn" class="px-4 py-2 rounded-xl gold-gradient text-white font-semibold hover:opacity-95 shrink-0">Đồng bộ ngay</button>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-espresso-500">
+            <span>Mỗi khi có người đăng ký hoặc đăng nhập mới, hệ thống tự động đẩy dòng mới vào Google Sheet của bạn (xem file <code>google-apps-script.gs</code> trong gói ZIP).</span>
+            <button id="copyAppsScriptBtn" class="font-semibold text-gold-700 hover:underline shrink-0">Sao chép mã Apps Script</button>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-cream-200 overflow-x-auto">
+          <table class="w-full min-w-[640px] text-left text-xs sm:text-sm">
+            <thead class="bg-cream-100 text-espresso-700 font-semibold border-b border-cream-200">
+              <tr>
+                <th class="p-3.5">Tài khoản</th>
+                <th class="p-3.5">SĐT</th>
+                <th class="p-3.5">Quyền</th>
+                <th class="p-3.5">Nguồn</th>
+                <th class="p-3.5">SP Yêu thích</th>
+                <th class="p-3.5">Đăng nhập gần nhất</th>
+              </tr>
+            </thead>
+            <tbody id="adminUserTableBody" class="divide-y divide-cream-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FLOATING COMPARE BAR -->
+  <div id="compareBar" class="hidden fixed bottom-[4.5rem] sm:bottom-4 left-3 right-3 sm:left-1/2 sm:right-auto sm:-translate-x-1/2 z-40 bg-espresso-900 text-cream-50 px-4 py-2.5 sm:px-5 sm:py-3 rounded-2xl sm:rounded-full shadow-2xl border border-gold-500/50 flex items-center justify-between sm:justify-center gap-3 text-xs">
+    <span id="compareBarText" class="font-medium">Đã chọn 0/3 sản phẩm để so sánh</span>
+    <button id="openCompareModalBtn" class="px-4 py-1.5 rounded-full gold-gradient text-white font-semibold hover:opacity-95">So sánh ngay</button>
+    <button id="clearCompareBtn" class="text-cream-200 hover:text-white underline">Xóa</button>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-espresso-900 text-cream-100 border-t border-espresso-700 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-8 text-xs">
+      <div>
+        <div class="font-serif-display text-lg font-bold text-white mb-2">L'Éclat Beauté</div>
+        <p class="text-cream-200/75 leading-relaxed">Hệ thống phân phối mỹ phẩm chính hãng từ Bình dân · Trung cấp · Cao cấp. Minh bạch nguồn gốc, hoạt chất và hạn sử dụng từng lô hàng.</p>
+      </div>
+      <div>
+        <div class="font-semibold text-gold-300 uppercase tracking-wider mb-2.5">Danh mục</div>
+        <ul class="space-y-1.5 text-cream-200/80">
+          <li><button data-nav-cat="Chăm sóc da" class="nav-cat-btn hover:text-white">Chăm sóc da chuyên sâu</button></li>
+          <li><button data-nav-cat="Trang điểm" class="nav-cat-btn hover:text-white">Trang điểm cao cấp</button></li>
+          <li><button data-nav-cat="Chống nắng" class="nav-cat-btn hover:text-white">Chống nắng bảo vệ da</button></li>
+        </ul>
+      </div>
+      <div>
+        <div class="font-semibold text-gold-300 uppercase tracking-wider mb-2.5">Ưu đãi thành viên</div>
+        <ul class="space-y-1.5 text-cream-200/80">
+          <li>Mã <strong>BEAUTY15</strong>: Giảm 15% đơn từ 500k</li>
+          <li>Mã <strong>LUXURY200</strong>: Giảm 200k Cao cấp từ 2 triệu</li>
+          <li>Tích điểm 10.000đ = 1 điểm · Hạng Silver/Gold/VIP</li>
+        </ul>
+      </div>
+      <div>
+        <div class="font-semibold text-gold-300 uppercase tracking-wider mb-2.5">Cam kết chính hãng</div>
+        <p class="text-cream-200/75 leading-relaxed">Hoàn tiền 200% nếu phát hiện hàng giả. Giao nhanh 2h tại TP.HCM &amp; Hà Nội.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- AUTH MODAL (LOGIN / REGISTER + GOOGLE / FACEBOOK) -->
+  <div id="authModal" class="hidden fixed inset-0 z-[55] bg-espresso-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full max-h-[92vh] overflow-y-auto p-6 shadow-2xl border border-cream-200">
+      <div class="flex items-center justify-between pb-3 border-b border-cream-200 mb-4">
+        <div>
+          <h3 class="font-serif-display text-xl font-bold text-espresso-900">Tài khoản L'Éclat Beauté</h3>
+          <p class="text-xs text-espresso-500">Đăng nhập để mua sắm, tích điểm hoặc quản trị</p>
+        </div>
+        <button id="closeAuthModalBtn" class="p-1.5 rounded-full hover:bg-cream-100"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+
+      <div class="grid grid-cols-2 gap-1 p-1 rounded-xl bg-cream-100 mb-4 text-xs font-semibold">
+        <button id="authTabLoginBtn" class="py-2 rounded-lg bg-white text-espresso-900 shadow-sm">Đăng nhập</button>
+        <button id="authTabRegisterBtn" class="py-2 rounded-lg text-espresso-500 hover:text-espresso-900">Đăng ký mới</button>
+      </div>
+
+      <form id="loginForm" class="space-y-3.5 text-sm">
+        <div>
+          <label class="block text-xs font-semibold text-espresso-700 mb-1">Email</label>
+          <input id="loginEmail" type="email" required placeholder="nhapemail@domain.com" class="w-full px-3.5 py-2 rounded-xl border border-cream-200 bg-cream-50 focus:outline-none focus:border-gold-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-espresso-700 mb-1">Mật khẩu</label>
+          <input id="loginPassword" type="password" required placeholder="••••••••" class="w-full px-3.5 py-2 rounded-xl border border-cream-200 bg-cream-50 focus:outline-none focus:border-gold-500" />
+        </div>
+        <p id="loginErrorMsg" class="hidden text-xs text-red-600 font-medium"></p>
+        <button type="submit" class="w-full py-2.5 rounded-full gold-gradient text-white font-semibold hover:opacity-95 transition-opacity">
+          Đăng nhập
+        </button>
+
+        <div class="p-3 rounded-xl bg-cream-50 border border-cream-200 text-[11px] text-espresso-700 space-y-2">
+          <div class="font-semibold text-espresso-900">Tài khoản thử nghiệm sẵn có:</div>
+          <div class="flex items-center justify-between gap-2">
+            <span><strong>Admin:</strong> admin@leclat.vn / Admin@123</span>
+            <button type="button" id="fillAdminBtn" class="px-2 py-0.5 rounded-md bg-espresso-900 text-gold-300 font-semibold hover:opacity-90 shrink-0">Điền Admin</button>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <span><strong>Khách:</strong> khachhang@leclat.vn / 123456</span>
+            <button type="button" id="fillCustomerBtn" class="px-2 py-0.5 rounded-md bg-cream-200 text-espresso-900 font-semibold hover:bg-cream-300 shrink-0">Điền Khách</button>
+          </div>
+        </div>
+      </form>
+
+      <form id="registerForm" class="hidden space-y-3 text-sm">
+        <div>
+          <label class="block text-xs font-semibold text-espresso-700 mb-1">Họ và tên *</label>
+          <input id="regName" type="text" required placeholder="VD: Trần Minh Thư" class="w-full px-3.5 py-2 rounded-xl border border-cream-200 bg-cream-50 focus:outline-none focus:border-gold-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-espresso-700 mb-1">Email *</label>
+          <input id="regEmail" type="email" required placeholder="email@domain.com" class="w-full px-3.5 py-2 rounded-xl border border-cream-200 bg-cream-50 focus:outline-none focus:border-gold-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-espresso-700 mb-1">Số điện thoại</label>
+          <input id="regPhone" type="tel" placeholder="090xxxxxxx" class="w-full px-3.5 py-2 rounded-xl border border-cream-200 bg-cream-50 focus:outline-none focus:border-gold-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-espresso-700 mb-1">Mật khẩu *</label>
+          <input id="regPassword" type="password" required minlength="6" placeholder="Tối thiểu 6 ký tự" class="w-full px-3.5 py-2 rounded-xl border border-cream-200 bg-cream-50 focus:outline-none focus:border-gold-500" />
+        </div>
+        <p id="regErrorMsg" class="hidden text-xs text-red-600 font-medium"></p>
+        <button type="submit" class="w-full py-2.5 rounded-full gold-gradient text-white font-semibold hover:opacity-95 transition-opacity">
+          Tạo tài khoản mua hàng
+        </button>
+      </form>
+
+      <div class="relative my-5 text-center">
+        <div class="absolute inset-0 flex items-center"><div class="w-full border-t border-cream-200"></div></div>
+        <span class="relative bg-white px-3 text-xs text-espresso-400">Hoặc tiếp tục với</span>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5">
+        <button id="googleLoginBtn" type="button" class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl border border-cream-300 bg-white hover:bg-cream-50 text-xs font-semibold text-espresso-900 transition-colors">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+            <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+            <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
+            <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+          </svg>
+          <span>Google</span>
+        </button>
+        <button id="facebookLoginBtn" type="button" class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl border border-[#1877F2]/30 bg-[#1877F2] hover:bg-[#166FE5] text-xs font-semibold text-white transition-colors">
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+          </svg>
+          <span>Facebook</span>
+        </button>
+      </div>
+      <p class="text-[11px] text-espresso-400 text-center mt-3">Đăng nhập Google/Facebook tự động cấp quyền Khách hàng (mua sắm &amp; tích điểm).</p>
+    </div>
+  </div>
+
+  <!-- PRODUCT DETAIL MODAL -->
+  <div id="productModal" class="hidden fixed inset-0 z-50 bg-espresso-900/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
+    <div class="bg-cream-50 rounded-3xl max-w-4xl w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-cream-200 relative">
+      <button id="closeProductModalBtn" class="sticky top-3 float-right mr-3 mt-3 z-20 w-9 h-9 rounded-full bg-white/95 border border-cream-200 flex items-center justify-center text-espresso-700 hover:text-espresso-900 shadow-md">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+      <div id="productModalContent" class="p-4 sm:p-8 clear-both sm:clear-none"></div>
+    </div>
+  </div>
+
+  <!-- COMPARE PRODUCTS MODAL -->
+  <div id="compareModal" class="hidden fixed inset-0 z-50 bg-espresso-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-5xl w-full max-h-[90vh] overflow-y-auto p-6 shadow-2xl border border-cream-200">
+      <div class="flex items-center justify-between pb-3 border-b border-cream-200 mb-4">
+        <h3 class="font-serif-display text-xl font-bold text-espresso-900">So sánh sản phẩm mỹ phẩm</h3>
+        <button id="closeCompareModalBtn" class="p-1.5 rounded-full hover:bg-cream-100"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <div id="compareTableContainer" class="overflow-x-auto"></div>
+    </div>
+  </div>
+
+  <!-- WISHLIST MODAL -->
+  <div id="wishlistModal" class="hidden fixed inset-0 z-50 bg-espresso-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-cream-50 rounded-3xl max-w-xl w-full max-h-[85vh] overflow-y-auto p-6 shadow-2xl border border-cream-200">
+      <div class="flex items-center justify-between pb-3 border-b border-cream-200 mb-4">
+        <h3 class="font-serif-display text-xl font-bold text-espresso-900 flex items-center gap-2">
+          <i data-lucide="heart" class="w-5 h-5 text-rose-600 fill-rose-600"></i> Sản phẩm yêu thích
+        </h3>
+        <button id="closeWishlistModalBtn" class="p-1.5 rounded-full hover:bg-cream-100"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <div id="wishlistItemsContainer" class="space-y-3"></div>
+    </div>
+  </div>
+
+  <!-- CART & CHECKOUT DRAWER (WITH INGREDIENT CONFLICT CHECKER) -->
+  <div id="cartDrawer" class="hidden fixed inset-0 z-50 bg-espresso-900/50 backdrop-blur-sm flex justify-end">
+    <div class="bg-cream-50 w-full max-w-md h-full flex flex-col shadow-2xl border-l border-cream-200">
+      <div class="p-5 border-b border-cream-200 flex items-center justify-between bg-white">
+        <h3 class="font-serif-display text-lg font-bold text-espresso-900 flex items-center gap-2">
+          <i data-lucide="shopping-bag" class="w-5 h-5 text-gold-600"></i>
+          Giỏ hàng của bạn
+        </h3>
+        <button id="closeCartBtn" class="p-1.5 rounded-full hover:bg-cream-100 text-espresso-700">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Ingredient Conflict Alert -->
+      <div id="cartConflictBox" class="hidden mx-5 mt-4 p-3.5 rounded-2xl bg-amber-50 border border-amber-300 text-xs text-amber-950 space-y-1"></div>
+
+      <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-5 space-y-3 scrollbar-thin"></div>
+
+      <div id="cartFooter" class="p-5 bg-white border-t border-cream-200 space-y-3.5">
+        <div>
+          <div class="flex gap-2">
+            <input id="couponInput" type="text" placeholder="Nhập mã: BEAUTY15 hoặc LUXURY200"
+              class="flex-1 px-3.5 py-2 text-xs bg-cream-50 border border-cream-200 rounded-xl focus:outline-none focus:border-gold-500 uppercase" />
+            <button id="applyCouponBtn" class="px-4 py-2 rounded-xl bg-espresso-900 text-cream-50 text-xs font-semibold hover:bg-gold-600 transition-colors">Áp dụng</button>
+          </div>
+          <p id="couponFeedback" class="text-[11px] mt-1.5"></p>
+        </div>
+
+        <div class="space-y-1.5 text-xs border-t border-cream-100 pt-3">
+          <div class="flex justify-between text-espresso-500"><span>Tạm tính</span><span id="cartSubtotal">0đ</span></div>
+          <div class="flex justify-between text-emerald-700"><span>Giảm giá mã ưu đãi</span><span id="cartDiscount">-0đ</span></div>
+          <div id="cartMemberDiscountRow" class="hidden flex justify-between text-gold-700 font-medium">
+            <span id="cartMemberTierLabel">Ưu đãi hạng thành viên</span>
+            <span id="cartMemberDiscount">-0đ</span>
+          </div>
+          <div class="flex justify-between text-sm font-bold text-espresso-900 pt-1 border-t border-cream-100">
+            <span>Tổng thanh toán</span>
+            <span id="cartTotal" class="text-gold-700 text-base">0đ</span>
+          </div>
+        </div>
+
+        <button id="openCheckoutBtn" class="w-full py-3 rounded-full gold-gradient text-white text-sm font-semibold shadow-sm hover:opacity-95 transition-opacity">
+          Tiến hành đặt hàng
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHECKOUT MODAL (WITH DYNAMIC VIETQR) -->
+  <div id="checkoutModal" class="hidden fixed inset-0 z-50 bg-espresso-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 shadow-2xl border border-cream-200">
+      <div class="flex items-center justify-between pb-3 border-b border-cream-200 mb-4">
+        <h3 class="font-serif-display text-xl font-bold text-espresso-900">Thông tin thanh toán</h3>
+        <button id="closeCheckoutBtn" class="p-1.5 rounded-full hover:bg-cream-100"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <form id="checkoutForm" class="space-y-4 text-sm">
+        <div>
+          <label class="block text-xs font-semibold text-espresso-700 mb-1">Họ và tên người nhận *</label>
+          <input id="ckName" type="text" required placeholder="Nguyễn Minh Anh" class="w-full px-3.5 py-2 rounded-xl border border-cream-200 bg-cream-50 focus:outline-none focus:border-gold-500" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-espresso-700 mb-1">Số điện thoại *</label>
+            <input id="ckPhone" type="tel" required placeholder="090xxxxxxx" class="w-full px-3.5 py-2 rounded-xl border border-cream-200 bg-cream-50 focus:outline-none focus:border-gold-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-espresso-700 mb-1">Thành phố</label>
+            <input id="ckCity" type="text" value="TP. Hồ Chí Minh" class="w-full px-3.5 py-2 rounded-xl border border-cream-200 bg-cream-50 focus:outline-none focus:border-gold-500" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-espresso-700 mb-1">Địa chỉ giao hàng *</label>
+          <input id="ckAddress" type="text" required placeholder="Số nhà, đường, phường, quận" class="w-full px-3.5 py-2 rounded-xl border border-cream-200 bg-cream-50 focus:outline-none focus:border-gold-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-espresso-700 mb-1.5">Phương thức thanh toán</label>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+            <label class="flex items-center gap-2 p-3 rounded-xl border border-cream-200 cursor-pointer has-[:checked]:border-gold-500 has-[:checked]:bg-gold-100/40">
+              <input type="radio" name="paymentMethod" value="COD" checked class="accent-gold-600" />
+              <span>Thanh toán khi nhận (COD)</span>
+            </label>
+            <label class="flex items-center gap-2 p-3 rounded-xl border border-cream-200 cursor-pointer has-[:checked]:border-gold-500 has-[:checked]:bg-gold-100/40">
+              <input type="radio" name="paymentMethod" value="Chuyển khoản / Ví điện tử" class="accent-gold-600" />
+              <span>Chuyển khoản / VietQR</span>
+            </label>
+          </div>
+          <!-- Dynamic VietQR Box -->
+          <div id="bankTransferBox" class="hidden mt-3 p-4 rounded-2xl bg-cream-50 border border-gold-300 flex flex-col sm:flex-row items-center gap-4 text-xs text-espresso-700">
+            <div id="vietQrSvgBox" class="w-28 h-28 bg-white p-2 rounded-xl border border-cream-200 shrink-0"></div>
+            <div class="space-y-1 flex-1">
+              <div class="font-bold text-espresso-900">Quét mã VietQR <span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px] font-semibold">QR thử nghiệm</span></div>
+              <div>Ngân hàng: <strong>Vietcombank</strong> · STK: <code>0071001234567</code></div>
+              <div>Số tiền: <strong id="qrAmountText" class="text-gold-700">0đ</strong></div>
+              <div>Nội dung: <strong id="qrOrderRefText" class="font-mono text-espresso-900">DH-000000</strong></div>
+              <button type="button" id="copyQrRefBtn" class="mt-1 px-2.5 py-1 rounded-lg bg-espresso-900 text-cream-50 text-[11px] font-semibold hover:bg-gold-600">Sao chép nội dung CK</button>
+            </div>
+          </div>
+        </div>
+        <div class="p-3.5 rounded-xl bg-gold-100/40 border border-gold-300/70 space-y-2 text-xs">
+          <label class="flex items-center gap-2 font-semibold text-espresso-900 cursor-pointer">
+            <input id="ckGiftWrap" type="checkbox" class="accent-gold-600 w-4 h-4" />
+            <span>🎁 Gói hộp quà cao cấp L'Éclat + Thiệp chúc mừng (+30.000đ)</span>
+          </label>
+          <textarea id="ckGiftNote" rows="2" placeholder="Nhập lời nhắn in trên thiệp chúc mừng..." class="hidden w-full px-3 py-2 rounded-xl border border-cream-200 bg-white focus:outline-none focus:border-gold-500 text-xs"></textarea>
+        </div>
+        <div class="p-3.5 rounded-xl bg-cream-50 border border-cream-200 flex justify-between items-center text-xs">
+          <div>
+            <div>Tổng thanh toán:</div>
+            <div id="ckEarnPointsText" class="text-[11px] text-gold-700 font-medium">+0 điểm thưởng sau khi đặt</div>
+          </div>
+          <strong id="ckFinalAmount" class="text-base text-gold-700">0đ</strong>
+        </div>
+        <button type="submit" class="w-full py-3 rounded-full gold-gradient text-white font-semibold hover:opacity-95 transition-opacity">
+          Xác nhận đặt hàng
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ACCOUNT, LOYALTY & ORDER HISTORY MODAL -->
+  <div id="accountModal" class="hidden fixed inset-0 z-50 bg-espresso-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-cream-50 rounded-3xl max-w-2xl w-full max-h-[88vh] overflow-y-auto p-6 shadow-2xl border border-cream-200">
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-cream-200 mb-4">
+        <div>
+          <div class="flex items-center gap-2">
+            <h3 id="accUserName" class="font-serif-display text-xl font-bold text-espresso-900">Tài khoản</h3>
+            <span id="accUserRoleBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold"></span>
+          </div>
+          <p id="accUserMeta" class="text-xs text-espresso-500 mt-0.5"></p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="modalGoAdminBtn" class="hidden px-3 py-1.5 rounded-full bg-espresso-900 text-gold-300 text-xs font-semibold">Vào trang Quản trị</button>
+          <button id="logoutBtn" class="px-3 py-1.5 rounded-full border border-red-200 bg-red-50 text-red-700 text-xs font-semibold hover:bg-red-100">Đăng xuất</button>
+          <button id="closeAccountModalBtn" class="p-1.5 rounded-full hover:bg-cream-100"><i data-lucide="x" class="w-4 h-4"></i></button>
+        </div>
+      </div>
+
+      <!-- Account Tabs -->
+      <div class="grid grid-cols-2 gap-1 p-1 rounded-xl bg-cream-100 mb-4 text-xs font-semibold">
+        <button id="accTabOrdersBtn" class="py-2 rounded-lg bg-white text-espresso-900 shadow-sm">Đơn hàng &amp; Điểm</button>
+        <button id="accTabProfileBtn" class="py-2 rounded-lg text-espresso-500 hover:text-espresso-900">Tài khoản cá nhân</button>
+      </div>
+
+      <!-- Tab 1: Orders & Loyalty -->
+      <div id="accPanelOrders">
+        <div id="loyaltyCardBox" class="mb-5 p-4 rounded-2xl bg-espresso-900 text-cream-50 border border-gold-500/40 space-y-2"></div>
+        <h4 class="font-semibold text-sm text-espresso-900 mb-3">Lịch sử đơn hàng của bạn</h4>
+        <div id="accountOrderHistory" class="space-y-3"></div>
+      </div>
+
+      <!-- Tab 2: Personal Profile Management & Google/Facebook Linking -->
+      <div id="accPanelProfile" class="hidden space-y-5 text-xs sm:text-sm">
+        <form id="profileUpdateForm" class="bg-white rounded-2xl border border-cream-200 p-4 space-y-3">
+          <div class="font-bold text-espresso-900 text-sm">Thông tin cá nhân</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-espresso-700 mb-1">Họ và tên *</label>
+              <input id="profName" type="text" required class="w-full px-3 py-2 rounded-xl border border-cream-200 bg-cream-50 focus:outline-none focus:border-gold-500" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-espresso-700 mb-1">Số điện thoại</label>
+              <input id="profPhone" type="tel" class="w-full px-3 py-2 rounded-xl border border-cream-200 bg-cream-50 focus:outline-none focus:border-gold-500" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-espresso-700 mb-1">Địa chỉ giao hàng mặc định</label>
+            <input id="profAddress" type="text" placeholder="Số nhà, đường, quận/huyện, thành phố" class="w-full px-3 py-2 rounded-xl border border-cream-200 bg-cream-50 focus:outline-none focus:border-gold-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-espresso-700 mb-1">Đổi mật khẩu mới (để trống nếu giữ nguyên)</label>
+            <input id="profNewPassword" type="password" minlength="6" placeholder="Tối thiểu 6 ký tự" class="w-full px-3 py-2 rounded-xl border border-cream-200 bg-cream-50 focus:outline-none focus:border-gold-500" />
+          </div>
+          <button type="submit" class="px-5 py-2 rounded-full gold-gradient text-white text-xs font-semibold hover:opacity-95">Lưu thông tin cá nhân</button>
+        </form>
+
+        <!-- Social Account Linking (Google & Facebook) -->
+        <div class="bg-white rounded-2xl border border-cream-200 p-4 space-y-3">
+          <div>
+            <div class="font-bold text-espresso-900 text-sm">Liên kết đăng nhập nhanh (Google &amp; Facebook)</div>
+            <p class="text-[11px] text-espresso-500">Liên kết để đăng nhập 1 chạm và đồng bộ giỏ hàng, đơn hàng, yêu thích.</p>
+          </div>
+          <div id="socialLinksList" class="space-y-2.5"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRINTABLE INVOICE / PACKING SLIP MODAL (ADMIN) -->
+  <div id="invoiceModal" class="hidden fixed inset-0 z-50 bg-espresso-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-xl w-full max-h-[90vh] overflow-y-auto p-6 shadow-2xl border border-cream-200">
+      <div class="flex items-center justify-between pb-3 border-b border-cream-200 mb-4">
+        <h3 class="font-serif-display text-lg font-bold text-espresso-900">Phiếu giao hàng &amp; Hóa đơn</h3>
+        <div class="flex items-center gap-2">
+          <button id="printInvoiceBtn" class="px-3.5 py-1.5 rounded-full gold-gradient text-white text-xs font-semibold inline-flex items-center gap-1.5">
+            <i data-lucide="printer" class="w-3.5 h-3.5"></i> In phiếu / Lưu PDF
+          </button>
+          <button id="closeInvoiceModalBtn" class="p-1.5 rounded-full hover:bg-cream-100"><i data-lucide="x" class="w-4 h-4"></i></button>
+        </div>
+      </div>
+      <div id="invoicePrintArea" class="space-y-4 text-xs text-espresso-900"></div>
+    </div>
+  </div>
+
+  <!-- ADMIN: ADD/EDIT PRODUCT MODAL -->
+  <div id="adminProductModal" class="hidden fixed inset-0 z-50 bg-espresso-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-xl w-full max-h-[90vh] overflow-y-auto p-6 shadow-2xl border border-cream-200">
+      <div class="flex items-center justify-between pb-3 border-b border-cream-200 mb-4">
+        <h3 id="adminProductModalTitle" class="font-serif-display text-xl font-bold text-espresso-900">Thêm sản phẩm mới</h3>
+        <button id="closeAdminProductModalBtn" class="p-1.5 rounded-full hover:bg-cream-100"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <form id="adminProductForm" class="space-y-3.5 text-xs sm:text-sm">
+        <input type="hidden" id="apId" />
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-semibold text-espresso-700 mb-1">Tên sản phẩm *</label>
+            <input id="apName" type="text" required class="w-full px-3 py-2 rounded-xl border border-cream-200 bg-cream-50" />
+          </div>
+          <div>
+            <label class="block font-semibold text-espresso-700 mb-1">Thương hiệu *</label>
+            <input id="apBrand" type="text" required class="w-full px-3 py-2 rounded-xl border border-cream-200 bg-cream-50" />
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block font-semibold text-espresso-700 mb-1">Phân khúc</label>
+            <select id="apSegment" class="w-full px-3 py-2 rounded-xl border border-cream-200 bg-cream-50">
+              <option value="Bình dân">Bình dân</option>
+              <option value="Trung cấp">Trung cấp</option>
+              <option value="Cao cấp">Cao cấp</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-semibold text-espresso-700 mb-1">Danh mục</label>
+            <select id="apCategory" class="w-full px-3 py-2 rounded-xl border border-cream-200 bg-cream-50">
+              <option value="Chăm sóc da">Chăm sóc da</option>
+              <option value="Trang điểm">Trang điểm</option>
+              <option value="Chống nắng">Chống nắng</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-semibold text-espresso-700 mb-1">Xuất xứ</label>
+            <select id="apOrigin" class="w-full px-3 py-2 rounded-xl border border-cream-200 bg-cream-50">
+              <option value="Pháp">Pháp</option>
+              <option value="Mỹ">Mỹ</option>
+              <option value="Hàn Quốc">Hàn Quốc</option>
+              <option value="Nhật Bản">Nhật Bản</option>
+              <option value="Việt Nam">Việt Nam</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-semibold text-espresso-700 mb-1">Giá bán (VNĐ) *</label>
+            <input id="apPrice" type="number" min="10000" required class="w-full px-3 py-2 rounded-xl border border-cream-200 bg-cream-50" />
+          </div>
+          <div>
+            <label class="block font-semibold text-espresso-700 mb-1">Giá gốc (VNĐ) *</label>
+            <input id="apOriginalPrice" type="number" min="10000" required class="w-full px-3 py-2 rounded-xl border border-cream-200 bg-cream-50" />
+          </div>
+        </div>
+        <div id="apVariantPickerRow" class="hidden">
+          <label class="block font-semibold text-espresso-700 mb-1">Chọn biến thể muốn sửa</label>
+          <select id="apVariantSelect" class="w-full px-3 py-2 rounded-xl border border-gold-300 bg-gold-100/40 font-semibold"></select>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-semibold text-espresso-700 mb-1">Tên biến thể (VD: 50ml hoặc Đỏ đất)</label>
+            <input id="apVariantLabel" type="text" required value="50ml" class="w-full px-3 py-2 rounded-xl border border-cream-200 bg-cream-50" />
+          </div>
+          <div>
+            <label class="block font-semibold text-espresso-700 mb-1">Tồn kho *</label>
+            <input id="apStock" type="number" min="0" required value="25" class="w-full px-3 py-2 rounded-xl border border-cream-200 bg-cream-50" />
+          </div>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block font-semibold text-espresso-700 mb-1">Link ảnh sản phẩm (URL)</label>
+            <input id="apImageUrl" type="url" placeholder="https://..." class="w-full px-3 py-2 rounded-xl border border-cream-200 bg-cream-50" />
+          </div>
+          <div>
+            <label class="block font-semibold text-espresso-700 mb-1">Hoặc tải ảnh từ máy</label>
+            <input id="apImageFile" type="file" accept="image/*" class="w-full text-xs file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-gold-100 file:text-gold-700 file:font-semibold" />
+          </div>
+        </div>
+        <div>
+          <label class="block font-semibold text-espresso-700 mb-1">Bảng thành phần chi tiết</label>
+          <textarea id="apIngredients" rows="2" class="w-full px-3 py-2 rounded-xl border border-cream-200 bg-cream-50">Aqua, Glycerin, Niacinamide, Panthenol, Tocopherol</textarea>
+        </div>
+        <button type="submit" class="w-full py-2.5 rounded-full gold-gradient text-white font-semibold">Lưu sản phẩm</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ADMIN: ADD BATCH MODAL -->
+  <div id="adminBatchModal" class="hidden fixed inset-0 z-50 bg-espresso-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-cream-200">
+      <div class="flex items-center justify-between pb-3 border-b border-cream-200 mb-4">
+        <h3 class="font-serif-display text-lg font-bold text-espresso-900">Nhập lô hàng &amp; HSD</h3>
+        <button id="closeAdminBatchModalBtn" class="p-1.5 rounded-full hover:bg-cream-100"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <form id="adminBatchForm" class="space-y-3 text-xs sm:text-sm">
+        <div>
+          <label class="block font-semibold text-espresso-700 mb-1">Mã lô hàng *</label>
+          <input id="abCode" type="text" required placeholder="VD: LOT-2026-99" class="w-full px-3 py-2 rounded-xl border border-cream-200 bg-cream-50" />
+        </div>
+        <div>
+          <label class="block font-semibold text-espresso-700 mb-1">Sản phẩm</label>
+          <select id="abProductSelect" class="w-full px-3 py-2 rounded-xl border border-cream-200 bg-cream-50"></select>
+        </div>
+        <div>
+          <label class="block font-semibold text-espresso-700 mb-1">Biến thể (Dung tích / Màu)</label>
+          <select id="abVariantSelect" class="w-full px-3 py-2 rounded-xl border border-cream-200 bg-cream-50"></select>
+        </div>
+        <div class="grid grid-cols-3 gap-2.5">
+          <div>
+            <label class="block font-semibold text-espresso-700 mb-1">Số lượng *</label>
+            <input id="abQty" type="number" min="1" value="30" required class="w-full px-3 py-2 rounded-xl border border-cream-200 bg-cream-50" />
+          </div>
+          <div>
+            <label class="block font-semibold text-espresso-700 mb-1">Ngày SX *</label>
+            <input id="abMfg" type="date" required value="2026-10-01" class="w-full px-3 py-2 rounded-xl border border-cream-200 bg-cream-50" />
+          </div>
+          <div>
+            <label class="block font-semibold text-espresso-700 mb-1">Hạn SD *</label>
+            <input id="abExp" type="date" required value="2027-12-30" class="w-full px-3 py-2 rounded-xl border border-cream-200 bg-cream-50" />
+          </div>
+        </div>
+        <button type="submit" class="w-full py-2.5 rounded-full gold-gradient text-white font-semibold">Lưu lô hàng</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- LOOKUP MODAL (ORDER TRACKING + BATCH CODE CHECKER) -->
+  <div id="lookupModal" class="hidden fixed inset-0 z-50 bg-espresso-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full max-h-[88vh] overflow-y-auto p-6 shadow-2xl border border-cream-200">
+      <div class="flex items-center justify-between pb-3 border-b border-cream-200 mb-4">
+        <div>
+          <h3 class="font-serif-display text-xl font-bold text-espresso-900">Tra cứu Đơn hàng &amp; Mã lô chính hãng</h3>
+          <p class="text-xs text-espresso-500">Theo dõi hành trình giao hàng hoặc kiểm tra hạn sử dụng Batch Code</p>
+        </div>
+        <button id="closeLookupModalBtn" class="p-1.5 rounded-full hover:bg-cream-100"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <div class="grid grid-cols-2 gap-1 p-1 rounded-xl bg-cream-100 mb-4 text-xs font-semibold">
+        <button id="lookupTabOrderBtn" class="py-2 rounded-lg bg-white text-espresso-900 shadow-sm">Tra cứu Đơn hàng</button>
+        <button id="lookupTabBatchBtn" class="py-2 rounded-lg text-espresso-500 hover:text-espresso-900">Check Mã lô (Batch Code)</button>
+      </div>
+
+      <!-- Order Tracking Form -->
+      <div id="lookupOrderPanel" class="space-y-4">
+        <form id="trackOrderForm" class="flex gap-2">
+          <input id="trackOrderInput" type="text" required placeholder="Nhập mã đơn (VD: DH-261102)" class="flex-1 px-3.5 py-2 text-sm rounded-xl border border-cream-200 bg-cream-50 uppercase focus:outline-none focus:border-gold-500" />
+          <button type="submit" class="px-4 py-2 rounded-xl gold-gradient text-white text-xs font-semibold">Tra cứu</button>
+        </form>
+        <div id="trackOrderResult" class="text-xs text-espresso-500">Gợi ý mã thử: <button type="button" data-sample-order="DH-261102" class="sample-order-btn font-mono font-semibold text-gold-700 hover:underline">DH-261102</button>, <button type="button" data-sample-order="DH-261101" class="sample-order-btn font-mono font-semibold text-gold-700 hover:underline">DH-261101</button></div>
+      </div>
+
+      <!-- Batch Code Checker Form -->
+      <div id="lookupBatchPanel" class="hidden space-y-4">
+        <form id="checkBatchForm" class="flex gap-2">
+          <input id="checkBatchInput" type="text" required placeholder="Nhập mã lô (VD: LOT-LR-2511)" class="flex-1 px-3.5 py-2 text-sm rounded-xl border border-cream-200 bg-cream-50 uppercase focus:outline-none focus:border-gold-500" />
+          <button type="submit" class="px-4 py-2 rounded-xl gold-gradient text-white text-xs font-semibold">Kiểm tra</button>
+        </form>
+        <div id="checkBatchResult" class="text-xs text-espresso-500">Gợi ý mã lô thử: <button type="button" data-sample-batch="LOT-LR-2511" class="sample-batch-btn font-mono font-semibold text-gold-700 hover:underline">LOT-LR-2511</button>, <button type="button" data-sample-batch="LOT-EL-2604" class="sample-batch-btn font-mono font-semibold text-gold-700 hover:underline">LOT-EL-2604</button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WISHLIST SALE NOTIFICATIONS MODAL -->
+  <div id="notifModal" class="hidden fixed inset-0 z-50 bg-espresso-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-cream-50 rounded-3xl max-w-lg w-full max-h-[85vh] overflow-y-auto p-6 shadow-2xl border border-cream-200">
+      <div class="flex items-center justify-between pb-3 border-b border-cream-200 mb-4">
+        <h3 class="font-serif-display text-xl font-bold text-espresso-900 flex items-center gap-2">
+          <i data-lucide="bell-ring" class="w-5 h-5 text-gold-600"></i> Thông báo Sale Yêu thích
+        </h3>
+        <div class="flex items-center gap-2">
+          <button id="markAllNotifReadBtn" class="text-xs font-semibold text-gold-700 hover:underline">Đánh dấu đã đọc</button>
+          <button id="closeNotifModalBtn" class="p-1.5 rounded-full hover:bg-cream-100"><i data-lucide="x" class="w-4 h-4"></i></button>
+        </div>
+      </div>
+      <div id="notifListContainer" class="space-y-3"></div>
+    </div>
+  </div>
+
+  <!-- FLOATING BEAUTY CHATBOT WIDGET -->
+  <div class="fixed bottom-3 right-3 left-3 sm:left-auto sm:bottom-5 sm:right-5 z-40 pointer-events-none">
+    <div id="chatbotPanel" class="hidden pointer-events-auto mb-2.5 w-full sm:w-96 bg-white rounded-3xl shadow-2xl border border-cream-200 overflow-hidden flex flex-col">
+      <div class="bg-espresso-900 text-cream-50 px-4 py-3 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="w-7 h-7 rounded-full gold-gradient flex items-center justify-center text-white text-xs font-bold">L</span>
+          <div>
+            <div class="text-xs font-bold flex items-center gap-1.5">Trợ lý AI L'Éclat <span id="aiModeBadge" class="px-1.5 py-0.5 rounded bg-gold-500/20 text-gold-300 text-[9px]">Smart</span></div>
+            <div class="text-[10px] text-gold-300">Tư vấn da · Tìm sản phẩm · Gemini AI</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-1">
+          <button id="toggleAiConfigBtn" type="button" class="px-2 py-1 rounded-lg bg-espresso-700/70 hover:bg-espresso-700 text-[10px] text-gold-300 font-semibold" title="Kết nối Gemini AI API">⚙️ AI</button>
+          <button id="closeChatbotBtn" class="p-1 rounded-full hover:bg-espresso-700 text-cream-100"><i data-lucide="x" class="w-4 h-4"></i></button>
+        </div>
+      </div>
+      <div id="aiConfigBar" class="hidden px-3 py-2.5 bg-gold-100/70 border-b border-gold-300/60 space-y-1.5 text-[11px]">
+        <div class="font-semibold text-espresso-900">Kết nối Gemini AI thật (tùy chọn):</div>
+        <div class="flex gap-1.5">
+          <input id="geminiApiKeyInput" type="password" placeholder="Dán Gemini API Key (AIza...)" class="flex-1 px-2.5 py-1.5 rounded-lg border border-cream-300 bg-white text-xs focus:outline-none focus:border-gold-500" />
+          <button id="saveGeminiKeyBtn" type="button" class="px-3 py-1.5 rounded-lg bg-espresso-900 text-cream-50 font-semibold shrink-0">Lưu</button>
+        </div>
+        <div class="text-[10px] text-espresso-600">Key chỉ lưu cục bộ trên trình duyệt của bạn (không gửi lên server). Chưa có key vẫn dùng được tư vấn tích hợp.</div>
+      </div>
+      <div id="chatbotMessages" class="p-3.5 h-72 overflow-y-auto space-y-2.5 bg-cream-50 text-xs scrollbar-thin">
+        <div class="p-3 rounded-2xl rounded-tl-sm bg-white border border-cream-200 text-espresso-800 leading-relaxed">
+          Chào bạn! Mình có thể giúp bạn tìm mỹ phẩm theo loại da/ngân sách, kiểm tra mã giảm giá hoặc gợi ý son cao cấp. Hãy chọn câu hỏi nhanh bên dưới hoặc nhập yêu cầu nhé!
+        </div>
+      </div>
+      <div class="px-3 py-2 bg-white border-t border-cream-100 flex flex-wrap gap-1.5">
+        <button data-chat-q="Da dầu mụn dưới 500k" class="chat-chip px-2.5 py-1 rounded-full bg-cream-100 hover:bg-gold-100 text-[11px] font-medium text-espresso-800">Da dầu mụn &lt;500k</button>
+        <button data-chat-q="Son High-end đẹp" class="chat-chip px-2.5 py-1 rounded-full bg-cream-100 hover:bg-gold-100 text-[11px] font-medium text-espresso-800">Son High-end</button>
+        <button data-chat-q="Mã giảm giá hôm nay" class="chat-chip px-2.5 py-1 rounded-full bg-cream-100 hover:bg-gold-100 text-[11px] font-medium text-espresso-800">Mã giảm giá</button>
+      </div>
+      <form id="chatbotForm" class="p-2.5 bg-white border-t border-cream-200 flex gap-2">
+        <input id="chatbotInput" type="text" required placeholder="Hỏi về sản phẩm, loại da, giá..." class="flex-1 px-3 py-2 text-xs rounded-full border border-cream-200 bg-cream-50 focus:outline-none focus:border-gold-500" />
+        <button type="submit" class="px-3.5 py-2 rounded-full gold-gradient text-white text-xs font-semibold">Gửi</button>
+      </form>
+    </div>
+    <button id="chatbotToggleBtn" class="pointer-events-auto ml-auto flex items-center gap-2 px-4 py-2.5 sm:py-3 rounded-full bg-espresso-900 text-gold-300 shadow-xl border border-gold-500/40 hover:bg-espresso-700 transition-all text-xs font-semibold">
+      <i data-lucide="message-circle" class="w-4 h-4"></i>
+      <span>Tư vấn nhanh</span>
+    </button>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toastContainer" class="fixed top-16 sm:top-20 left-3 right-3 sm:left-auto sm:right-5 sm:max-w-sm z-[60] space-y-2 pointer-events-none"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
